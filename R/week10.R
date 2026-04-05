@@ -9,21 +9,17 @@ library(xgboost)
 # Data Import and Cleaning
 gss_tbl <- haven::read_sav("../data/GSS2016.sav") %>%
   as_tibble() %>%
-  mutate(
-    across(
+  mutate(across(
       .cols = where(haven::is.labelled),
       .fns = ~ haven::as_factor(.)
     )
   ) %>%
-  mutate(
-    mosthrs = as.numeric(as.character(mosthrs))
+  mutate(mosthrs = as.numeric(as.character(mosthrs))
   ) %>%
   filter(!is.na(mosthrs)) %>%
   select(-hrs1, -hrs2) %>%
-  select(
-    where(~ mean(is.na(.)) < .75)
+  select(where(~ mean(is.na(.)) < .75)
   )
-
 
 # Visualization
 ggplot(gss_tbl, aes(x = mosthrs)) +
@@ -33,8 +29,6 @@ ggplot(gss_tbl, aes(x = mosthrs)) +
     x = "Work Hours",
     y = "Count"
   )
-
-
 
 # Analysis
 set.seed(12)
@@ -161,3 +155,7 @@ table1_tbl <- tibble(
 table1_tbl
 
 write_csv(table1_tbl, "../out/table1.csv")
+
+# How did your results change between models? Why do you think this happened, specifically?
+# How did you results change between k-fold CV and holdout CV? Why do you think this happened, specifically?
+# Among the four models, which would you choose for a real-life prediction problem, and why? Are there tradeoffs? Write up to a paragraph.
