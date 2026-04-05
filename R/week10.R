@@ -188,7 +188,7 @@ write_csv(table1_tbl, "../out/table1.csv")
 # How did your results change between models? Why do you think this happened, specifically?
 # The eXtreme Gradient Boosting model performs the best, followed by the elastic net model, then the random forest model, but OLS regression performs the worst. 
 # This pattern suggests that a simple linear model is not able to capture the structure in the data well. 
-# Additioanlly, the large improvement from OLS to elastic net suggests that regularization helps by reducing overfitting and handling potential multicollinearity more effectively. 
+# Additionally, the large improvement from OLS to elastic net suggests that regularization helps by reducing overfitting and handling potential multicollinearity more effectively. 
 # Since the eXtreme Gradient Boosting model outperforms all other models, the results also show that the relationship between the predictors and work hours is likely not to be linear and may have more complex nonlinear patterns or interactions.
 
 # How did you results change between k-fold CV and holdout CV? Why do you think this happened, specifically?
@@ -200,5 +200,5 @@ write_csv(table1_tbl, "../out/table1.csv")
 # I would choose the eXtreme Gradient Boosting model because it has the highest holdout R-squared, so it is the best model to choose for predicting outcomes in new data. 
 # In a real-world prediction problem, out-of-sample performance is especially important because practitioners usually care most about prediction accuracy on new data. 
 # However, the tradeoff is that eXtreme Gradient Boosting is the most complex and least interpretable compared to the rest three models. 
-# If interpretability is more important than maximizing predictive accuracy, elastic net would also be reasonable to choose as well because it has the second strong holdout CV and is easier to explain than eXtreme Gradient Boosting. 
+# If interpretability is more important than maximizing predictive accuracy, elastic net would also be reasonable to choose as well because it has the second strong holdout CV and is easier to interpret than eXtreme Gradient Boosting. 
 # The best choice depends on whether the priority is prediction accuracy or model interpretability. If practitioners care about prediction accuracy, they should choose eXtreme Gradient Boosting. If they care about model interpretability, they should choose elastic net. 
