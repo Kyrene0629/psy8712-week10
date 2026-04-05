@@ -59,24 +59,24 @@ test_tbl <- gss_tbl[-train_index, ]
 cv_control <- trainControl(
   method = "cv",
   number = 10,
-  verboseIter = TRUE
+  verboseIter = TRUE # show the training log when the model is running
 )
 
 tune_grid_elasticnet <- expand.grid(
-  alpha = c(0, 1), # compare ridge and lasso
+  alpha = c(0, 0.5, 1), # compare ridge and lasso
   lambda = seq(.001, .1, length.out = 10) # put the penality values and use lambda to control penalty strength
 )
 
 tune_grid_random_forest <- expand.grid( 
-  mtry = c(5, 10, 15), # set the number of predictors that need to be sampled at each split.
+  mtry = c(23, 50, 100), # set the number of predictors that need to be sampled at each split.
   splitrule = "variance", # this is the regression split rule for ranger
   min.node.size = c(5, 10) # set the minimum node sizes.
 )
 
 tune_grid_eXtreme_Gradient_Boosting <- expand.grid(
-  nrounds = c(50, 150), # number of boosting rounds
+  nrounds = c(50, 150, 300), # number of boosting rounds
   max_depth = c(3, 6), # set minimum and maximum depth tree depth
-  eta = c(0.05, 0.30), # set small and large learning rate
+  eta = c(0.01, 0.05, 0.30), # set small and large learning rate
   gamma = c(0, 1), # regularization, set the minimum loss reduction for splittting
   colsample_bytree = 0.8, # use 80% of columns per tree
   min_child_weight = c(1, 5), # control minimum weight in child nodes
