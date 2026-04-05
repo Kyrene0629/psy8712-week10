@@ -202,6 +202,3 @@ write_csv(table1_tbl, "../out/table1.csv")
 # However, the tradeoff is that eXtreme Gradient Boosting is the most complex and least interpretable compared to the rest three models. 
 # If interpretability is more important than maximizing predictive accuracy, elastic net would also be reasonable to choose as well because it has the second strong holdout CV and is easier to explain than eXtreme Gradient Boosting. 
 # The best choice depends on whether the priority is prediction accuracy or model interpretability. If practitioners care about prediction accuracy, they should choose eXtreme Gradient Boosting. If they care about model interpretability, they should choose elastic net. 
-
-
-
