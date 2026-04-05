@@ -33,6 +33,7 @@ gss_tbl <- haven::read_sav("../data/GSS2016.sav") %>%
 # I use ggplot() to create a histogram of mosthrs with 30 bins to make a pretty graph. 
 # The histogram can show the univariate distribution of the work hours more straightforward.
 # I then add labels and titles to increase readability.
+# save it to the figs subfolder
 ggplot(gss_tbl, aes(x = mosthrs)) +
   geom_histogram(bins = 30) +
   labs(
@@ -41,6 +42,7 @@ ggplot(gss_tbl, aes(x = mosthrs)) +
     y = "Count"
   )
 
+ggsave("../figs/mosthrs_histogram.png", width = 8, height = 6, dpi = 300)
 
 # Analysis
 # I set the seed to 12 so other people can yield the same results for reproducibility.
