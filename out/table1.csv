@@ -1,0 +1,5 @@
+algo,cv_rsq,ho_rsq
+OLS regression,.02,.00
+Elastic net,.43,.40
+Random forest,.35,.31
+eXtreme Gradient Boosting,.54,.47
