@@ -122,7 +122,7 @@ eXtreme_Gradient_Boosting_model <- train(
   na.action = na.pass # na.pass returns the object unchanged, allowing NA values to be passed through to the next stage of a calculation or model fitting
 )
 
-# put all resampling results into one object, so it will be easier to compare cross-validated performance across models.
+# I put all resampling results into one object, so it will be easier to compare cross-validated performance across models.
 # Then, show summary statistics from the cross-validation results
 resamples <- resamples(list(ols_model, 
                             elasticnet_model, 
@@ -130,7 +130,7 @@ resamples <- resamples(list(ols_model,
                             eXtreme_Gradient_Boosting_model))
 summary(resamples)
 
-# create predictions on the holdout test set for each model, so I can see the out-of-sample performance
+# I create predictions on the holdout test set for each model, so I can see the out-of-sample performance
 ols_pred <- predict(ols_model, newdata = test_tbl, na.action = na.pass)
 elasticnet_pred <- predict(elasticnet_model, newdata = test_tbl, na.action = na.pass)
 random_forest_pred <- predict(random_forest_model, newdata = test_tbl, na.action = na.pass)
@@ -146,8 +146,8 @@ eXtreme_Gradient_Boosting_holdout_rsq <- cor(eXtreme_Gradient_Boosting_pred, tes
 # Publication
 # I put the models into a list, so it will be easier later to build the result table later.
 # I build a summary table that uses the actual model names as the labels and has each model's cross-validated and holdout R-squared
-# I extract the summary from the train models and get the corss validted statistics from caret
-# For the actual publication ouytput, i round the numbers to two decimals, remove leading zeros
+# I extract the summary from the train models and get the cross validated statistics from caret
+# For the actual publication output, I round the numbers to two decimals, remove leading zeros
 # Print the output in console to double check
 # save it in the out folder for better organization
 model_list <- list(
@@ -186,15 +186,18 @@ table1_tbl
 write_csv(table1_tbl, "../out/table1.csv")
 
 # How did your results change between models? Why do you think this happened, specifically?
+# Important: I use xgbTree instead of xgbLinear because the dataset is more complicated and has nonlinear effects and potential interactions among predictors. Therefore, linear model with regularization might not capture the data structure well.
 # The eXtreme Gradient Boosting model performs the best, followed by the elastic net model, then the random forest model, but OLS regression performs the worst. 
 # This pattern suggests that a simple linear model is not able to capture the structure in the data well. 
 # Additionally, the large improvement from OLS to elastic net suggests that regularization helps by reducing overfitting and handling potential multicollinearity more effectively. 
-# Since the eXtreme Gradient Boosting model outperforms all other models, the results also show that the relationship between the predictors and work hours is likely not to be linear and may have more complex nonlinear patterns or interactions.
+# Since the eXtreme Gradient Boosting model outperforms all other models, the results also show that the relationship between the predictors and work hours is likely not to be linear and may have more complex nonlinear patterns or interactions. 
+# Also, it uses more tuned hyperparameters, which explains more in-sample variance.
 
 # How did you results change between k-fold CV and holdout CV? Why do you think this happened, specifically?
 # For all models, k-fold CV R-squared is slightly higher than holdout R-squared. This is expected because k-fold CV averages model performance across multiple training-validation splits, producing a more stable estimate. 
 # On the other hand, holdout CV depends on one specific test split, so it is more sensitive to sampling variability. 
-# The slighly lower holdout values reflects that model performance can change depending on the specific cases in the test dataset.
+# The slightly lower holdout values reflects that model performance can change depending on the specific cases in the test dataset.
+# eXtreme Gradient Boosting has the highest crposs-validated and holdout CV R-squared, and the increase is by 0.07, which reflects some optimism in its CV performance.
 
 # Among the four models, which would you choose for a real-life prediction problem, and why? Are there tradeoffs? Write up to a paragraph.
 # I would choose the eXtreme Gradient Boosting model because it has the highest holdout R-squared, so it is the best model to choose for predicting outcomes in new data. 
